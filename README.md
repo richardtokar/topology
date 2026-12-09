@@ -9,7 +9,7 @@ A quick drag-and-drop check where students match clue cards to star, mesh, and b
 ## What students do
 
 - Start the mission and see an illustrated board with three topology panels: Star, Mesh, and Bus.
-- Drag a clue card onto the panel it describes, or tap a card to select it and then tap a panel. Clues cover twisted-pair cabling in a star, what happens when one device fails, and redundancy and fault tolerance in a mesh.
+- Drag a clue card onto the panel it describes, or tap a card to select it and then tap a panel. Clues cover twisted-pair cabling in a star, what happens when one device fails, redundancy and fault tolerance in a mesh, and the single shared backbone cable of a legacy bus.
 - Get instant feedback on every placement: the panel flashes, and a short explanation says why the answer is right, or which topology the clue points to.
 - Each card gets one scored try. Wrong placements count right away, and resolved cards move to a "Resolved Questions" list marked correct or incorrect.
 - Finish with a final score out of 3 and a quick review of the key facts, then play again if they like.
@@ -30,7 +30,7 @@ A quick drag-and-drop check where students match clue cards to star, mesh, and b
 
 - **Time:** 2–3 minutes per student. It works best as a short warm-up or exit ticket right after a topology lesson.
 - **Discussion starter:** project it and play together. Have the class vote before each drop, then ask, "What would happen in a bus if the main cable failed?"
-- **Extend it:** none of the clue cards belong on the Bus panel. Ask students to write a bus-topology clue card of their own, and to explain why it would not fit star or mesh.
+- **Extend it:** ask students to write a new clue card of their own for any of the three topologies, and to explain why it would not fit the other two.
 - **Checking completion:** there is no completion code. Students screenshot the final score screen.
 
 ## Run it locally

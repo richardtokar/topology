@@ -241,8 +241,8 @@
 
     <section id="gameScreen" class="screen hidden" aria-live="polite">
       <div class="hud">
-        <div class="hud-item" id="scoreDisplay">Score: 0 / 3</div>
-        <div class="hud-item" id="progressDisplay">Resolved: 0 / 3</div>
+        <div class="hud-item" id="scoreDisplay">Score: 0 / 4</div>
+        <div class="hud-item" id="progressDisplay">Resolved: 0 / 4</div>
       </div>
 
       <div id="imageBoard" class="image-board" aria-label="Topology image board">
@@ -277,6 +277,7 @@
         <li>Star topology commonly uses twisted pair.</li>
         <li>In a star, one failed node usually affects only that node.</li>
         <li>Mesh topology provides redundancy and fault tolerance.</li>
+        <li>Bus topology shares one backbone cable with terminators at each end; one break takes down the segment.</li>
       </ul>
       <button id="resetBtn" class="btn" type="button">Play Again</button>
     </section>
@@ -305,6 +306,13 @@
         correctTopology: "mesh",
         correctExplanation: "Mesh networks have multiple paths, which gives redundancy and fault tolerance.",
         incorrectHint: "Not this one. Redundancy and fault tolerance point to Mesh Topology."
+      },
+      {
+        id: 4,
+        text: "Legacy coax design: every device shares one backbone cable with a terminator at each end.",
+        correctTopology: "bus",
+        correctExplanation: "A bus uses a single shared backbone cable terminated at both ends, so one break in that cable takes down the whole segment.",
+        incorrectHint: "Not this one. A single shared backbone cable with terminators points to Bus Topology."
       }
     ];
 
@@ -423,9 +431,11 @@
       if (state.locked || event.button > 0) return;
       state.draggingCardId = cardId;
       state.selectedCardId = cardId;
-      cardEl.classList.add("dragging");
       renderCards();
       updateZoneVisibility();
+      // renderCards() replaced the card element; capture the new one so pointerup still reaches us.
+      cardEl = pendingCardsContainer.querySelector(`.card[data-id="${cardId}"]`) || cardEl;
+      cardEl.classList.add("dragging");
 
       const pointerId = event.pointerId;
       cardEl.setPointerCapture(pointerId);
@@ -506,7 +516,7 @@
       finalScreen.classList.remove("hidden");
 
       if (state.score === state.cards.length) {
-        finalTitle.textContent = "Mission Complete: 3/3";
+        finalTitle.textContent = `Mission Complete: ${state.score}/${state.cards.length}`;
       } else {
         finalTitle.textContent = "Mission Complete";
       }
